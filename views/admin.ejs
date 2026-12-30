@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <title>管理者画面</title>
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+  <main class="wide">
+    <header class="row">
+      <h1>管理者画面</h1>
+      <form method="post" action="/logout">
+        <span>ログイン中：<%= username %></span>
+        <button type="submit">ログアウト</button>
+      </form>
+    </header>
+
+    <% if (message) { %><p class="message"><%= message %></p><% } %>
+    <% if (error) { %><p class="error"><%= error %></p><% } %>
+
+    <h2>ユーザー一覧（SQLite）</h2>
+    <table>
+      <thead>
+        <tr><th>ID</th><th>ユーザー名</th><th>権限</th><th>作成日時</th><th>操作</th></tr>
+      </thead>
+      <tbody>
+        <% users.forEach(function(user) { %>
+          <tr>
+            <td><%= user.id %></td>
+            <td><%= user.username %></td>
+            <td><%= user.role %></td>
+            <td><%= user.created_at %></td>
+            <td>
+              <form method="post" action="/admin/users/<%= user.id %>/delete"
+                    onsubmit="return confirm('削除しますか？')">
+                <button type="submit">削除</button>
+              </form>
+            </td>
+          </tr>
+        <% }) %>
+      </tbody>
+    </table>
+
+    <h2>ユーザー追加</h2>
+    <form method="post" action="/admin/users" class="add-form">
+      <input type="text" name="username" placeholder="ユーザー名" required>
+      <input type="password" name="password" placeholder="パスワード" required>
+      <select name="role">
+        <option value="user">user</option>
+        <option value="admin">admin</option>
+      </select>
+      <button type="submit">追加</button>
+    </form>
+  </main>
+</body>
+</html>

@@ -1,0 +1,20 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <title>TypeScript Admin Sample</title>
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+  <main class="card">
+    <h1>TypeScript Admin Sample</h1>
+    <p>TypeScript + Express + SQLite の簡単なサンプルシステムです。</p>
+    <% if (username) { %>
+      <p>ログイン中：<%= username %></p>
+      <p><a class="button" href="/admin">管理者画面へ</a></p>
+    <% } else { %>
+      <p><a class="button" href="/login">ログイン</a></p>
+    <% } %>
+  </main>
+</body>
+</html>
